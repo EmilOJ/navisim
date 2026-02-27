@@ -1,0 +1,50 @@
+# Scenario B – Ego follows a straight path; obstacle overtakes
+#
+# The ego vessel travels East along a straight line at moderate speed.
+# A faster obstacle starts behind the ego and overtakes alongside.
+
+global:
+  dt: 0.1
+  duration: 80
+  seed: 7
+  bounds:
+    x_min: -50
+    x_max: 500
+    y_min: -80
+    y_max: 120
+
+ego:
+  pose:
+    x: 0
+    y: 0
+    yaw: 0.0
+  radius: 5
+  max_speed: 3.0
+  path:
+    acceptance_radius: 8
+    lookahead: 25
+    waypoints:
+      - [80, 0]
+      - [160, 0]
+      - [240, 0]
+      - [320, 0]
+      - [400, 0]
+
+obstacles:
+  - id: overtaker
+    pose:
+      x: -30
+      y: -20
+      yaw: 0.15
+    radius: 5
+    max_speed: 5.0
+    behavior:
+      type: waypoint
+      speed: 5.0
+      acceptance_radius: 8
+      waypoints:
+        - [60, -12]
+        - [160, -8]
+        - [260, -5]
+        - [360, -3]
+        - [460, 0]

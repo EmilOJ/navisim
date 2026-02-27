@@ -1,0 +1,30 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Eggs
+*.egg-info/
+*.egg
+
+# Virtual envs
+.venv/
+venv/
+
+# Distribution
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Outputs
+*.csv
+*.json
+!examples/*.yaml

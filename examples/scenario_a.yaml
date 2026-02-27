@@ -1,0 +1,70 @@
+# Scenario A – Ego follows a curved path with 2 obstacles crossing
+#
+# The ego vessel traces a gentle S-curve heading roughly East.
+# Obstacle 1 crosses the ego's path from North to South.
+# Obstacle 2 crosses from South to North.
+
+global:
+  dt: 0.1
+  duration: 90
+  seed: 42
+  bounds:
+    x_min: -50
+    x_max: 600
+    y_min: -100
+    y_max: 250
+
+ego:
+  pose:
+    x: 0
+    y: 75
+    yaw: 0.0
+  radius: 5
+  max_speed: 4.0
+  path:
+    acceptance_radius: 8
+    lookahead: 20
+    waypoints:
+      - [50, 85]
+      - [120, 120]
+      - [200, 140]
+      - [280, 120]
+      - [360, 80]
+      - [420, 60]
+      - [500, 75]
+      - [550, 100]
+
+obstacles:
+  - id: obs_1
+    pose:
+      x: 200
+      y: 220
+      yaw: -1.57 # heading South
+    radius: 6
+    max_speed: 3.5
+    behavior:
+      type: waypoint
+      speed: 3.5
+      acceptance_radius: 6
+      waypoints:
+        - [210, 180]
+        - [220, 120]
+        - [230, 40]
+        - [240, -50]
+
+  - id: obs_2
+    pose:
+      x: 380
+      y: -40
+      yaw: 1.2
+    radius: 5
+    max_speed: 3.0
+    behavior:
+      type: waypoint
+      speed: 3.0
+      acceptance_radius: 6
+      waypoints:
+        - [370, 20]
+        - [365, 80]
+        - [360, 150]
+        - [355, 220]
